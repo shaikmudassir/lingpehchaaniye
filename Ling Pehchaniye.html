@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Is ____ Gay?</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Inter,Segoe UI,sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#7b2ff7,#f107a3);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+.card{
+    width:min(500px,90%);
+    background:rgba(255,255,255,.1);
+    backdrop-filter:blur(16px);
+    padding:40px;
+    border-radius:24px;
+    text-align:center;
+    box-shadow:0 20px 50px rgba(0,0,0,.25);
+}
+
+h1{
+    font-size:2rem;
+    margin-bottom:25px;
+}
+
+.row{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+input{
+    padding:14px 18px;
+    border:none;
+    border-radius:12px;
+    font-size:18px;
+    width:220px;
+    outline:none;
+}
+
+button{
+    border:none;
+    background:white;
+    color:#7b2ff7;
+    padding:14px 24px;
+    border-radius:12px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.2s;
+}
+
+button:hover{
+    transform:translateY(-2px);
+}
+
+.hidden{
+    display:none;
+}
+
+.loader{
+    width:70px;
+    height:70px;
+    border:7px solid rgba(255,255,255,.25);
+    border-top:7px solid white;
+    border-radius:50%;
+    animation:spin .8s linear infinite;
+    margin:25px auto;
+}
+
+@keyframes spin{
+    to{transform:rotate(360deg);}
+}
+
+#resultText{
+    font-size:1.45rem;
+    line-height:1.5;
+    margin:30px 0;
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+
+<div id="mainScreen">
+<h1>
+Is
+<input id="nameInput" placeholder="Enter name">
+gay?
+</h1>
+
+<button onclick="findOut()">Find Out</button>
+</div>
+
+<div id="loadingScreen" class="hidden">
+<div class="loader"></div>
+<h2>Consulting highly scientific algorithms...</h2>
+</div>
+
+<div id="resultScreen" class="hidden">
+<div id="resultText"></div>
+<button onclick="resetApp()">Start Over</button>
+</div>
+
+</div>
+
+<script>
+
+const harjeetLines=[
+"Scientific analysis complete: Harjeet has been awarded the Rainbow Diamond Membership.",
+"Breaking news: Harjeet was last seen asking which pride parade has VIP parking.",
+"Results indicate Harjeet has maximum Fabulous™ levels.",
+"The Gay Council reviewed the evidence. Harjeet passed with distinction.",
+"Our servers overheated processing Harjeet's fabulousness.",
+"Harjeet unlocked the secret 'Slay' achievement.",
+"Evidence suggests Harjeet says 'yaaaas' with confidence.",
+"The Gay Detector simply displayed: 'Well... obviously.'",
+"Harjeet received a lifetime subscription to glitter.",
+"The rainbow itself confirmed Harjeet."
+];
+
+const straightLines=[
+"{name} is so straight they probably iron their shoelaces.",
+"{name} looked at the rainbow and asked where the end credits were.",
+"{name} has been officially certified as aggressively straight.",
+"{name} is straighter than a freshly installed railway track.",
+"{name} is so straight the detector got bored.",
+"{name}'s heterosexual energy caused the algorithm to yawn.",
+"{name} unlocked the 'Default Settings' achievement.",
+"{name} passed the Straight Vibes Inspection with flying colours.",
+"The detector concluded {name} is incredibly straight.",
+"{name} somehow made the rainbow file a complaint."
+];
+
+const gayLines=[
+"{name} has been caught vibing suspiciously.",
+"{name} just scored 97% on the Fabulous Scale.",
+"The Rainbow Council would like to meet {name}.",
+"{name} has undeniable sparkle energy.",
+"{name} was seen collecting glitter for 'research purposes.'",
+"{name} radiates premium rainbow vibes.",
+"{name} unlocked the Hidden Pride DLC.",
+"The detector couldn't stop snapping fingers at {name}.",
+"{name} appears to have exceeded safe fabulousness levels.",
+"Results show {name} may own imaginary designer sunglasses."
+];
+
+const randomLines=[
+"{name} is 63% gay according to absolutely unreliable science.",
+"{name} is 84% straight according to a potato-powered supercomputer.",
+"The detector has no idea what {name} is doing.",
+"{name} confused the algorithm.",
+"{name} is somewhere between 'bro' and 'slay'.",
+"{name} caused a divide-by-zero error.",
+"The vibes surrounding {name} are... complicated.",
+"The algorithm shrugged at {name}.",
+"{name} cannot be classified by modern technology.",
+"The detector simply said: 'Maybe?'"
+];
+
+const straightNames=[
+"anjali",
+"shaik",
+"muddu",
+"shoaib",
+"mudassir",
+"shaik mudassir"
+];
+
+function random(arr){
+    return arr[Math.floor(Math.random()*arr.length)];
+}
+
+function findOut(){
+
+    const raw=document.getElementById("nameInput").value.trim();
+
+    if(raw===""){
+        alert("Enter a name first!");
+        return;
+    }
+
+    const name=raw;
+    const lower=name.toLowerCase();
+
+    document.getElementById("mainScreen").classList.add("hidden");
+    document.getElementById("loadingScreen").classList.remove("hidden");
+
+    setTimeout(()=>{
+
+        document.getElementById("loadingScreen").classList.add("hidden");
+        document.getElementById("resultScreen").classList.remove("hidden");
+
+        let message="";
+
+        if(lower==="harjeet"){
+
+            message=random(harjeetLines);
+
+        }
+        else if(lower==="ayush"){
+
+            const lines=[
+                "Ayush? Gay... but only for Arjun.",
+                "Analysis complete: Ayush is exclusively gay for Arjun.",
+                "The detector says Ayush's heart belongs to Arjun.",
+                "Results indicate Ayush becomes 100% gay when Arjun enters the room.",
+                "Ayush has a special exception: Arjun."
+            ];
+
+            message=random(lines);
+
+        }
+        else if(straightNames.includes(lower)){
+
+            message=random(straightLines).replaceAll("{name}",name);
+
+        }
+        else{
+
+            const r=Math.random();
+
+            if(r<0.4){
+                message=random(gayLines).replaceAll("{name}",name);
+            }
+            else if(r<0.8){
+                message=random(straightLines).replaceAll("{name}",name);
+            }
+            else{
+                message=random(randomLines).replaceAll("{name}",name);
+            }
+
+        }
+
+        document.getElementById("resultText").innerText=message;
+
+    },2200);
+
+}
+
+function resetApp(){
+
+    document.getElementById("resultScreen").classList.add("hidden");
+    document.getElementById("mainScreen").classList.remove("hidden");
+    document.getElementById("nameInput").value="";
+    document.getElementById("nameInput").focus();
+
+}
+
+document.getElementById("nameInput").addEventListener("keydown",e=>{
+    if(e.key==="Enter"){
+        findOut();
+    }
+});
+
+</script>
+
+</body>
+</html>
